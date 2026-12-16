@@ -5,7 +5,7 @@ import {
     atualizarClienteController,
     buscarClienteController,
     buscarClientesController,
-    deletetarClienteController
+    deletarClienteController
 
 } from "./cliente.contoller";
 
@@ -15,6 +15,6 @@ router.get('/clientes', middlewarePaginationValidation, buscarClientesController
 router.get('/cliente/:id',middlewareValidation, buscarClienteController)
 router.post('/cliente', criarClienteController)
 router.patch('/cliente/:id',middlewareValidation, atualizarClienteController)
-router.delete('/cliente/:id',middlewareValidation, deletetarClienteController)
+router.delete('/cliente/:id',middlewareValidation, deletarClienteController)
 
 export default router

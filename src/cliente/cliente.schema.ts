@@ -6,8 +6,8 @@ export const clienteSchema = z.object({
 })
 
 export const atualizarClienteSchema = z.object({
-    name: z.string().optional(),
-    limit: z.number('Esperado um numero').optional(),
+    name: z.string().min(2,"O nome inválido").optional(),
+limit: z.number('Esperado um numero').min(0, "O numero informado não pode ser negativo").optional(),
     ativo: z.boolean().optional()
 })
 

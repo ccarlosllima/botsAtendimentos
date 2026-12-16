@@ -20,26 +20,26 @@ function obterId(req: Request): number {
 }
 
 
-export function criarClienteController(req: Request, res: Response) {
+export async function criarClienteController(req: Request, res: Response) {
     const resultado = clienteSchema.safeParse(req.body)
     if (!resultado.success) {
         return res.status(400).json(validaErroSchema(resultado))
     }
-    const cliente = crearClienteService(resultado.data)
+    const cliente = await crearClienteService(resultado.data)
+    console.log(cliente)
     return res.status(201).json(cliente)
 }
 
-export function buscarClienteController(req: Request, res: Response) {
+export async function buscarClienteController(req: Request, res: Response) {
 
     const clienteId = obterId(req)
-    const cliente = buscarClienteService(clienteId)
+    const cliente = await buscarClienteService(clienteId)
     res.status(200).json(cliente)
 }
 
-export function buscarClientesController(req: Request, res: Response) {
-
+export async function buscarClientesController(req: Request, res: Response) {
     const { page, limit, name, ativo } = res.locals.pagination as Pagination
-    const resutado = buscarClientesService(page, limit, name, ativo)
+    const resutado = await buscarClientesService(page, limit, name, ativo)
     const totalPages = Math.ceil(resutado.total / limit)
 
     return res.status(200).json({
@@ -51,18 +51,18 @@ export function buscarClientesController(req: Request, res: Response) {
     })
 }
 
-export function atualizarClienteController(req: Request, res: Response) {
+export async function atualizarClienteController(req: Request, res: Response) {
     const clienteId = obterId(req)
     const resultado = atualizarClienteSchema.safeParse(req.body)
     if (!resultado.success) {
         return res.status(400).json(validaErroSchema(resultado))
     }
-    const cliente = atualizaClienteService(clienteId, resultado.data)
+    const cliente = await atualizaClienteService(clienteId, resultado.data)
     return res.status(200).json(cliente)
 }
 
-export function deletetarClienteController(req: Request, res: Response) {
+export async function deletarClienteController(req: Request, res: Response) {
     const clienteId = obterId(req)
-    deleteClienteService(clienteId)
+    await deleteClienteService(clienteId)
     return res.sendStatus(204)
 }
